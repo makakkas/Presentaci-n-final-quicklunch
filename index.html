@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickLunch Módulo C · Presentación EV4 · Equipo C</title>
+<meta name="claude:search" content="Presentación interactiva del Módulo C (Cocina) de QuickLunch para la Evaluación Sumativa N.º 4 de Ingeniería de Software. Recorre las cinco etapas, decisiones, pruebas, defectos, mejora y conclusiones sobre pantallas reales del sistema generadas con datos ficticios, con cursor animado, acercamientos y resaltados. Diapositivas 16:9 con vista general, notas del expositor y modo exploración.">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/quicklunch.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M4 2.5l6.8 18.3 2.6-7.7 7.6-2.7z" fill="#ea580c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="escenario" role="application" aria-roledescription="presentación" aria-label="QuickLunch Módulo C, presentación EV4">
+
+<!-- ======================================================= 1 · PORTADA -->
+<section class="escena oscura" id="esc-portada" aria-label="Portada">
+  <div class="contenido">
+    <div class="marca" data-entra style="--d:0">Quick<span>Lunch</span></div>
+    <span class="et-ev" data-entra style="--d:1">Evaluación Sumativa N.º 4 · v2.0-EV4</span>
+    <h1 data-entra style="--d:2">Módulo C<br><em>Cocina</em> y Producción</h1>
+    <p class="lema" data-entra style="--d:4">Del pedido confirmado a la porción preparada, con cada cambio registrado.</p>
+  </div>
+  <figure class="marco" data-marco="por" data-pantallas="panel" style="--w:900px;--h:600px;position:absolute;left:960px;top:150px" data-entra></figure>
+  <div class="equipo" data-entra style="--d:6">
+    <span>Equipo C</span><b>Javier Briceño · Francine Flores</b>
+    <span>Asignatura</span><b>Ingeniería de Software (TI3043)</b>
+    <span>Profesor</span><b>Peter Jhostin Valdivia Calderón</b>
+    <span>Carrera</span><b>Analista Programador · INACAP · 20-12-2026</b>
+  </div>
+  <div class="sello" data-entra style="--d:7"><span><b>23 / 23</b>pruebas aprobadas</span><span><b>94,1 %</b>cobertura de requisitos</span><span><b>5 / 5</b>defectos cerrados</span></div>
+</section>
+
+<!-- ======================================================= 2 · PUNTO DE PARTIDA -->
+<section class="escena" id="esc-partida" aria-label="Punto de partida">
+  <div class="izq">
+    <span class="marca-tipo" data-entra style="--d:0">Contexto</span>
+    <h2 class="titulo" data-entra style="--d:1;font-size:56px">EV3 dejó el sistema funcionando; EV4 cerró lo que el docente observó</h2>
+    <p class="bajada" data-entra style="--d:2;max-width:38ch;font-size:22px">Sin una consulta por fecha y un total confiable, Cocina revisaba pedido por pedido y sumaba a mano.</p>
+    <div class="rev" id="nota-ev3" style="margin-top:34px">
+      <div class="gran">62,5<small>/ 70 puntos en EV3</small></div>
+      <div class="barras">
+        <div class="fila"><span>Requisitos transversales</span><div class="pista"><i style="--p:100%"></i></div><b>20/20</b></div>
+        <div class="fila"><span>Funcionalidad</span><div class="pista"><i style="--p:100%"></i></div><b>30/30</b></div>
+        <div class="fila"><span>Arquitectura, seguridad y calidad</span><div class="pista"><i class="b" style="--p:75%"></i></div><b>11,25/15</b></div>
+        <div class="fila"><span>Documentación y entrega</span><div class="pista"><i class="m" style="--p:25%"></i></div><b>1,25/5</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="der">
+    <h3 class="rev" data-obs>Observación del docente → respuesta en EV4</h3>
+    <div class="obs rev" data-obs><div><small>RN01 en datos de prueba</small>3, 3 y 2 pedidos activos por trabajador en una fecha</div><span class="fl">→</span><div>La carga valida RN01 y revierte todo si se repite<span class="prueba">REG-03 · MAN-02</span></div></div>
+    <div class="obs rev" data-obs><div><small>Reproducibilidad (RNF05)</small>Faltaba el archivo <span class="mono">.env.example</span></div><span class="fl">→</span><div>Plantilla sin secretos, probada en instalación nueva<span class="prueba">MAN-01</span></div></div>
+    <div class="obs rev" data-obs><div><small>Caso del docente</small>Tres pedidos de 2 y uno cancelado de 5</div><span class="fl">→</span><div>Reproducido en los datos demo: el total es 6<span class="prueba">FN-01 · MAN-03</span></div></div>
+    <div class="obs rev" data-obs><div><small>Calidad</small>Mejora medible y prueba de cambios simultáneos</div><span class="fl">→</span><div><span class="mono">validar_transicion()</span> y concurrencia en MariaDB<span class="prueba">UT-01 a 03 · IN-04</span></div></div>
+    <div class="obs rev" data-obs><div><small>Informe</small>Nube, marco jurídico y formato por etapas</div><span class="fl">→</span><div>Informe en cinco etapas, secciones 3.5 y 3.6<span class="prueba">Capítulos 1 a 6</span></div></div>
+  </div>
+</section>
+
+<!-- ======================================================= 3 · ANÁLISIS -->
+<section class="escena" id="esc-analisis" aria-label="Etapa 1: análisis">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 1 de 5 · Análisis</span>
+      <h2 class="titulo" style="font-size:50px">Solo Cocina entra; el resto se detiene en el servidor</h2>
+      <ol class="pasos actores" data-lista="an">
+        <li><span>Visitante sin sesión<span class="codigo-http amb">302</span><small>Toda página de Cocina lo envía al inicio de sesión</small></span></li>
+        <li><span>Clave incorrecta<small>No abre sesión ni deja registro (SEG-02)</small></span></li>
+        <li><span>Trabajador con sesión<span class="codigo-http mal">403</span><small>No pertenece al grupo Cocina, ni con un POST directo</small></span></li>
+        <li><span>Personal de Cocina<span class="codigo-http ok">200</span><small>Consulta, filtra y actualiza la preparación</small></span></li>
+      </ol>
+      <div class="alcance rev" data-nota>
+        <div class="ok"><b>Dentro del alcance</b>Pedidos confirmados por fecha, consolidado, estados e historial.</div>
+        <div class="mal"><b>Fuera (otros módulos)</b>Crear o cancelar pedidos (B), catálogo (A), CSV (D).</div>
+      </div>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="an" data-pantallas="login,login_error,denegado,panel" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 4 · DISEÑO -->
+<section class="escena" id="esc-diseno" aria-label="Etapa 2: diseño">
+  <div class="demo">
+    <div class="narrativa ancha">
+      <span class="marca-tipo">Etapa 2 de 5 · Diseño</span>
+      <h2 class="titulo" style="font-size:50px">Cuatro decisiones, cada una con su alternativa descartada</h2>
+      <div class="decisiones">
+        <div class="dec" data-dec="1"><h4>Python + Django<span>vs. Flask, Express</span></h4><p>Trae autenticación, grupos, ORM, sesiones, migraciones y CSRF; con las alternativas habría que integrar cada pieza.</p></div>
+        <div class="dec" data-dec="2"><h4>MariaDB / MySQL<span>vs. SQLite</span></h4><p>Servicio independiente con bloqueo de fila (SELECT … FOR UPDATE), necesario para la prueba de cambios simultáneos.</p></div>
+        <div class="dec" data-dec="3"><h4>Plantillas HTML + CSS<span>vs. React, Angular</span></h4><p>Las pantallas son listados y formularios: no hace falta mantener una API y un frontend aparte.</p></div>
+        <div class="dec" data-dec="4"><h4>Capa de servicios<span>vs. lógica en las vistas</span></h4><p>Separa las reglas de la presentación y permite pruebas unitarias sin base de datos.</p></div>
+      </div>
+    </div>
+    <div class="escenario-pantallas">
+      <div class="diagrama">
+        <div class="cab"><span id="diag-tit">Casos de uso</span><small id="diag-sub">Figura 1 del informe</small></div>
+        <img src="assets/img/casos.webp" data-d="0" alt="Diagrama de casos de uso" class="on">
+        <img src="assets/img/arquitectura.webp" data-d="1" alt="Arquitectura por capas">
+        <img src="assets/img/mer.webp" data-d="2" alt="Modelo entidad-relación">
+        <img src="assets/img/clases.webp" data-d="3" alt="Diagrama de clases">
+        <img src="assets/img/secuencia.webp" data-d="4" alt="Diagrama de secuencia del cambio de estado">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 5 · FLUJO VÁLIDO -->
+<section class="escena" id="esc-flujo" aria-label="Etapa 3: flujo válido">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 3 de 5 · Implementación</span>
+      <h2 class="titulo" style="font-size:50px">Un pedido avanza y el cambio queda registrado</h2>
+      <ol class="pasos" data-lista="fv">
+        <li>Pedidos confirmados de hoy, filtrables por fecha y estado</li>
+        <li>«Iniciar preparación» envía un POST con token CSRF</li>
+        <li>El servidor guarda y actualiza los contadores</li>
+        <li>El historial del pedido muestra quién, cuándo y por qué</li>
+      </ol>
+      <p class="nota-clave" data-nota>El estado del pedido, el movimiento y el historial se guardan <b>en una sola transacción</b>: si algo falla, no queda nada a medias (IN-02).</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="fv" data-pantallas="panel,avance,historial_pedido" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 6 · REGLAS EN EL SERVIDOR -->
+<section class="escena" id="esc-reglas" aria-label="Etapa 3: reglas en el servidor">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 3 de 5 · Implementación</span>
+      <h2 class="titulo" style="font-size:48px">El servidor rechaza saltos y retrocesos sin motivo</h2>
+      <ol class="pasos compactos" data-lista="rg">
+        <li>Formulario manipulado: pendiente → preparado</li>
+        <li>Retroceso con el motivo vacío</li>
+        <li>Retroceso con motivo: se guarda</li>
+        <li>La regla vive en <span class="mono">validar_transicion()</span></li>
+        <li>Rol, bloqueo de fila y transacción</li>
+      </ol>
+      <div class="controles-seg rev" data-nota>
+        <div><b>A01:2025 Control de acceso</b>rol_requerido en la vista y verificar_rol en el servicio</div>
+        <div><b>A05:2025 Inyección</b>Solo ORM y listas de valores permitidos</div>
+        <div><b>Credenciales</b>Clave con hash; .env fuera de Git</div>
+        <div><b>Ley N.º 21.459</b>Nadie excede su autorización; todo queda trazado</div>
+      </div>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="rg" data-pantallas="avance,salto,sin_motivo,con_motivo,codigo_servicio" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 7 · PRUEBAS -->
+<section class="escena" id="esc-pruebas" aria-label="Etapa 4: pruebas">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 4 de 5 · Pruebas</span>
+      <h2 class="titulo" style="font-size:48px">23 de 23 casos aprobados en MariaDB</h2>
+      <ol class="pasos compactos cats" data-lista="pr">
+        <li>Unitarias, sin base de datos<em>3</em></li>
+        <li>Integración y concurrencia<em>4</em></li>
+        <li>Seguridad y acceso<em>4</em></li>
+        <li>Regresión de la carga demo<em>3</em></li>
+        <li>Funcionales: 6 automáticas + 3 manuales<em>9</em></li>
+      </ol>
+      <div class="indicadores rev" data-nota>
+        <div class="dest"><b>100 %</b><span>aprobación (23/23)</span></div>
+        <div><b>94,1 %</b><span>cobertura de requisitos (32/34)</span></div>
+        <div><b>87 %</b><span>automatización (20/23)</span></div>
+        <div><b>0</b><span>bloqueadas o no ejecutadas</span></div>
+      </div>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco term" data-marco="pr" data-pantallas="test_final" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 8 · EVIDENCIA DEL CONSOLIDADO -->
+<section class="escena" id="esc-consolidado" aria-label="Etapa 4: evidencia del consolidado">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 4 de 5 · Evidencia</span>
+      <h2 class="titulo" style="font-size:48px">Los cancelados se guardan, pero no se cocinan</h2>
+      <p class="bajada" style="font-size:20px;max-width:none">Caso del docente: Pollo con arroz, 20-12-2026.</p>
+      <div class="suma rev" id="suma">
+        <div class="p"><b>2</b><small>demo1</small></div><span class="op">+</span>
+        <div class="p"><b>2</b><small>demo2</small></div><span class="op">+</span>
+        <div class="p"><b>2</b><small>demo3</small></div>
+        <div class="p cx"><b>5</b><small>cancelado</small></div>
+        <span class="op">=</span><div class="tot"><b>6</b><small>no 11</small></div>
+      </div>
+      <div class="tres rev" id="tres"><div><b>6</b>a mano</div><div><b>6</b>consulta SQL</div><div><b>6</b>pantalla</div></div>
+      <p class="nota-clave" data-nota>RN01 en los datos demo: <b>12 grupos con un pedido activo y 0 con más</b>. En pedidos reales, la regla debe aplicarla el módulo B.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="co" data-pantallas="consolidado,sql" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 9 · DEFECTOS -->
+<section class="escena" id="esc-defectos" aria-label="Etapa 5: mantenimiento">
+  <div class="demo">
+    <div class="narrativa ancha">
+      <span class="marca-tipo">Etapa 5 de 5 · Mantenimiento</span>
+      <h2 class="titulo" style="font-size:46px">Cinco defectos, cada cierre con su propia prueba</h2>
+      <div class="defectos">
+        <div class="defecto" data-def="0"><b>DEF-01</b><span>Carga demo violaba RN01</span><span class="chip mal">Alta · EV3</span><p>Causa: la carga no validaba trabajador–fecha. Solución: pedidos redistribuidos y validación con reversión. Verificado: MAN-02, REG-03.</p></div>
+        <div class="defecto" data-def="1"><b>DEF-02</b><span>Faltaba .env.example</span><span class="chip mal">Alta · EV3</span><p>Causa: plantilla no incluida en el ZIP. Solución: plantilla sin secretos. Verificado: MAN-01.</p></div>
+        <div class="defecto" data-def="2"><b>DEF-03</b><span>NameError al usar --reiniciar</span><span class="chip amb">Media · propio</span><p>Causa: Historial y EstadoPreparacion sin importar en cargar_datos_demo.py. Lo destapó la prueba automatizada REG-02. Solución: importaciones agregadas.</p></div>
+        <div class="defecto" data-def="3"><b>DEF-04</b><span>Plantilla con valor informal</span><span class="chip gris">Baja · propio</span><p>SECRET_KEY con valor informal y faltaba ALLOWED_HOSTS. Solución: marcador pon_aqui_… Verificado: MAN-01.</p></div>
+        <div class="defecto" data-def="4"><b>DEF-05</b><span>Sin .gitignore</span><span class="chip amb">Media · propio</span><p>Riesgo de subir .env al repositorio. Solución: .gitignore excluye .env, entornos y cachés.</p></div>
+      </div>
+      <p class="nota-clave" data-nota style="margin-top:16px">Tras corregir, la suite completa corrió como regresión: <b>14 previas + 6 nuevas, todas aprobadas</b>. Sin defectos críticos ni altos abiertos.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco term" data-marco="df" data-pantallas="test_inicial,test_final" style="--w:1132px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 10 · MEJORA -->
+<section class="escena" id="esc-mejora" aria-label="Etapa 5: mejora verificada">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 5 de 5 · Mejora</span>
+      <h2 class="titulo" style="font-size:46px">Separar la regla la volvió comprobable sin base de datos</h2>
+      <div class="antes-despues" id="ad"><span data-v="a" class="sel">Antes · v1.0-EV3</span><span data-v="d">Después · v2.0-EV4</span></div>
+      <div class="medidas" id="medidas">
+        <div class="medida" style="--a:2%;--d:100%"><div class="r"><span>Pruebas unitarias sin base</span><b class="v"><span class="a">0</span><span class="d">3</span></b></div><div class="pista"><i></i></div></div>
+        <div class="medida" style="--a:20%;--d:100%"><div class="r"><span>Casos inválidos de transición</span><b class="v"><span class="a">1</span><span class="d">5</span></b></div><div class="pista"><i></i></div></div>
+        <div class="medida" style="--a:70%;--d:100%"><div class="r"><span>Pruebas automatizadas</span><b class="v"><span class="a">14</span><span class="d">20</span></b></div><div class="pista"><i></i></div></div>
+        <div class="medida" style="--a:2%;--d:100%"><div class="r"><span>Concurrencia en MariaDB</span><b class="v"><span class="a">Nunca ejecutada</span><span class="d">Aprobada</span></b></div><div class="pista"><i></i></div></div>
+        <div class="medida" style="--a:100%;--d:2%"><div class="r"><span>Tiempo de probar la regla</span><b class="v"><span class="a">≈ 16 s (suite)</span><span class="d">0,000 s</span></b></div><div class="pista"><i></i></div></div>
+      </div>
+      <p class="nota-clave" data-nota style="margin-top:18px">Mismos mensajes para el usuario (FN-04 a FN-06). Tipo de mantenimiento: <b>perfectivo y preventivo</b>.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco term" data-marco="mj" data-pantallas="codigo_servicio,codigo_pruebas" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 11 · CIERRE -->
+<section class="escena oscura" id="esc-cierre" aria-label="Conclusiones y demostración">
+  <div class="vista" data-v="concl">
+    <div class="col" style="left:96px;width:820px">
+      <span class="marca-tipo">Conclusiones</span>
+      <h2 class="titulo" style="font-size:54px">El módulo cumple lo comprometido y sus límites quedan con plan</h2>
+      <div style="display:grid;gap:14px;margin-top:34px">
+        <div class="logro rev" data-l><i>1</i><div><b>Lista de trabajo diaria</b>Confirmados por fecha y consolidado desde la base, sin cancelados.</div></div>
+        <div class="logro rev" data-l><i>2</i><div><b>Preparación trazable</b>Paso a paso, con historial en la misma transacción que el cambio.</div></div>
+        <div class="logro rev" data-l><i>3</i><div><b>EV3 cerrada y verificada</b>Observaciones corregidas, 3 defectos propios resueltos, 23/23 pruebas.</div></div>
+      </div>
+      <p class="rev" data-apr style="margin-top:22px;font-size:20px;color:#fdba74;line-height:1.4"><b style="color:#fff">Aprendizaje:</b> automatizar incluso funciones secundarias detecta errores que el uso diario no muestra.</p>
+    </div>
+    <div class="col rev" data-pend style="left:1000px;right:96px;top:300px">
+      <h3 style="font:600 24px var(--f-tit);margin:0 0 14px;color:#fff">Pendientes documentados</h3>
+      <div style="display:grid;gap:10px">
+        <div class="pend"><b>RN01 al crear pedidos reales</b><span class="chip mal">Alta</span><small>Aplicarla en el módulo B, protegida ante concurrencia</small></div>
+        <div class="pend"><b>Pedidos editables en /admin/</b><span class="chip amb">Media</span><small>Clase de solo lectura también en Pedido y DetallePedido</small></div>
+        <div class="pend"><b>Cierre de sesión y fallos sin registro</b><span class="chip amb">Media</span><small>Registrarlos en Historial sin guardar la clave</small></div>
+        <div class="pend"><b>verificar_rol no revisa is_active</b><span class="chip gris">Baja</span><small>Django ya impide iniciar sesión; agregarlo en el servicio</small></div>
+        <div class="pend"><b>Solo entorno local</b><span class="chip gris">Baja</span><small>HTTPS, secretos, respaldos y monitoreo antes de publicar</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="vista" data-v="demo">
+    <div class="col" style="left:96px;right:96px">
+      <span class="marca-tipo">Demostración presencial</span>
+      <h2 class="titulo" style="font-size:62px">Ahora, el prototipo en vivo</h2>
+      <p class="bajada" style="max-width:none;font-size:22px">Tecla <b style="color:#fff">S</b>: abre el sistema local en <span class="mono">http://127.0.0.1:8000/cocina/</span> en otra pestaña.</p>
+      <div class="demo-lista" style="margin-top:34px">
+        <div class="rev" data-dl><i>1</i><b>Flujo válido</b>cocina_demo1 avanza un pedido<code>python manage.py runserver</code></div>
+        <div class="rev" data-dl><i>2</i><b>Flujo inválido</b>Retroceder sin motivo<code>mensaje de rechazo</code></div>
+        <div class="rev" data-dl><i>3</i><b>Acceso denegado</b>trabajador_demo1 abre /cocina/<code>HTTP 403</code></div>
+        <div class="rev" data-dl><i>4</i><b>Persistencia</b>Historial del pedido modificado<code>/cocina/pedido/&lt;id&gt;/historial/</code></div>
+        <div class="rev" data-dl><i>5</i><b>Pruebas automatizadas</b>Suite contra MariaDB<code>python manage.py test Cocinaapp</code></div>
+        <div class="rev" data-dl><i>6</i><b>Mejora verificada</b>validar_transicion() y prueba IN-04<code>services.py · tests.py</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="vista" data-v="preg">
+    <div class="preg"><div><h3>¿Preguntas?</h3><p style="margin-top:14px">Equipo C · Javier Briceño · Francine Flores</p></div><div style="font:700 44px var(--f-tit)">Quick<span style="color:var(--naranja)">Lunch</span></div></div>
+  </div>
+</section>
+
+<!-- ======================================================= HUD -->
+<nav id="progreso" aria-label="Bloques de la presentación"></nav>
+<div id="riel" aria-hidden="true"></div>
+
+<div id="controles">
+  <button type="button" data-accion="anterior" data-tip="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="contador" id="contador" aria-live="polite">01 / 11</span>
+  <button type="button" data-accion="siguiente" data-tip="Siguiente (→ o espacio)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="sep"></span>
+  <button type="button" data-accion="general" data-tip="Vista general (O)" aria-label="Vista general"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+  <button type="button" data-accion="explorar" data-tip="Explorar pantallas (E)" aria-label="Modo exploración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+  <button type="button" data-accion="notas" data-tip="Notas del presentador (N)" aria-label="Notas del presentador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8.5 9h7M8.5 12.5h4"/></svg></button>
+  <button type="button" data-accion="pantalla" data-tip="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <span class="sep"></span>
+  <a class="en-linea" href="http://127.0.0.1:8000/cocina/" target="quicklunch-sistema" data-tip="Abre el sistema local en otra pestaña (tecla S; requiere runserver)">Sistema local<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+</div>
+
+<aside id="notas" aria-live="polite">
+  <header><h4 id="notas-titulo"></h4><span class="tiempo" id="notas-tiempo"></span></header>
+  <ul id="notas-lista"></ul>
+  <div class="reloj"><span>Tiempo: <b id="reloj">00:00</b> · <b>P</b> abre esta guía en otra ventana</span><button type="button" id="reloj-reiniciar">Reiniciar reloj</button></div>
+</aside>
+
+<section id="general" aria-label="Vista general de escenas" aria-modal="true">
+  <h2>Vista general</h2>
+  <p class="ayuda">Elige cualquier escena para ir directo. <b>Esc</b> para cerrar.</p>
+  <div class="bloques" id="general-bloques"></div>
+</section>
+
+<section id="explorador" aria-label="Modo exploración" aria-modal="true">
+  <div class="cab">
+    <h3>Explorar</h3>
+    <div class="pestanas" id="exp-pestanas"></div>
+    <div class="herr">
+      <button type="button" data-h="interactuar" class="sel" title="Hacer clic y escribir en la pantalla">Usar</button>
+      <button type="button" data-h="mover" title="Arrastrar para mover">Mover</button>
+      <button type="button" data-h="menos" aria-label="Alejar">−</button>
+      <span class="zoom" id="exp-zoom">100%</span>
+      <button type="button" data-h="mas" aria-label="Acercar">+</button>
+      <button type="button" data-h="ajustar">Ajustar</button>
+      <button type="button" data-h="cerrar">Cerrar (Esc)</button>
+    </div>
+  </div>
+  <figure class="marco" id="exp-marco" data-pantallas=""></figure>
+  <div class="puntos" id="exp-puntos"></div>
+</section>
+
+<div id="aviso" role="status"></div>
+<div id="carga"><div><div class="anillo"></div>Preparando las pantallas del sistema…</div></div>
+</div>
+
+<script src="assets/js/pantallas.js"></script>
+<script src="assets/js/presentacion.js"></script>
+</body>
+</html>
