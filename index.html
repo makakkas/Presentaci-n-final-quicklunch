@@ -57,7 +57,7 @@
     <div class="obs rev" data-obs><div><small>Reproducibilidad (RNF05)</small>Faltaba el archivo <span class="mono">.env.example</span></div><span class="fl">→</span><div>Plantilla sin secretos, probada en instalación nueva<span class="prueba">MAN-01</span></div></div>
     <div class="obs rev" data-obs><div><small>Caso del docente</small>Tres pedidos de 2 y uno cancelado de 5</div><span class="fl">→</span><div>Reproducido en los datos demo: el total es 6<span class="prueba">FN-01 · MAN-03</span></div></div>
     <div class="obs rev" data-obs><div><small>Calidad</small>Mejora medible y prueba de cambios simultáneos</div><span class="fl">→</span><div><span class="mono">validar_transicion()</span> y concurrencia en MariaDB<span class="prueba">UT-01 a 03 · IN-04</span></div></div>
-    <div class="obs rev" data-obs><div><small>Informe</small>Nube, marco jurídico y formato por etapas</div><span class="fl">→</span><div>Informe en cinco etapas, secciones 3.5 y 3.6<span class="prueba">Capítulos 1 a 6</span></div></div>
+    <div class="obs rev" data-obs><div><small>Informe</small>Nube, marco jurídico y formato por etapas</div><span class="fl">→</span><div>Informe en cinco etapas y secciones 3.5 y 3.6<span class="prueba">Se explica en la escena 6</span></div></div>
   </div>
 </section>
 
@@ -142,6 +142,7 @@
         <li>Retroceso con motivo: se guarda</li>
         <li>La regla vive en <span class="mono">validar_transicion()</span></li>
         <li>Rol, bloqueo de fila y transacción</li>
+        <li>Nube y marco jurídico</li>
       </ol>
       <div class="controles-seg rev" data-nota>
         <div><b>A01:2025 Control de acceso</b>rol_requerido en la vista y verificar_rol en el servicio</div>
@@ -149,9 +150,21 @@
         <div><b>Credenciales</b>Clave con hash; .env fuera de Git</div>
         <div><b>Ley N.º 21.459</b>Nadie excede su autorización; todo queda trazado</div>
       </div>
+      <div class="legal" data-legal>
+        <div class="nube"><b>Hoy: solo en local</b>
+          <span><i>IaaS</i>Máquina virtual con Django y MariaDB instalados por el equipo</span>
+          <span><i>PaaS</i>Publicar la aplicación en una plataforma administrada</span>
+          <span><i>SaaS</i>QuickLunch usado desde el navegador como servicio</span>
+          <small>Para publicarlo faltan HTTPS, respaldos y monitoreo.</small></div>
+        <div class="leyes"><b>Si se usan datos reales de trabajadores</b>
+          <span><i>Constitución</i>Art. 19 N.º 4: protección de datos personales</span>
+          <span><i>Ley 19.628</i>Vigente hoy</span>
+          <span><i>Ley 21.719</i>Rige desde el 15-10-2027 (Ley 21.855)</span>
+          <small>Solo datos necesarios, acceso por tarea, plazos de conservación y aviso ante incidentes.</small></div>
+      </div>
     </div>
     <div class="escenario-pantallas">
-      <figure class="marco" data-marco="rg" data-pantallas="avance,salto,sin_motivo,con_motivo,codigo_servicio" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+      <figure class="marco" data-marco="rg" data-pantallas="avance,salto,sin_motivo,con_motivo,codigo_servicio,bitacora" style="--w:1192px;--h:848px;right:0;top:0"></figure>
     </div>
   </div>
 </section>

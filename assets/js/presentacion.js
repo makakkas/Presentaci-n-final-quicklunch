@@ -408,9 +408,9 @@ const ESCENAS = [
   ],
 },
 /* 6 */ {
-  id: 'reglas', b: 3, t: 'Implementación: reglas en el servidor', dur: 90,
-  notas: ['Expone: Javier (servicios, reglas y control de acceso).', 'Paso 1: la pantalla solo ofrece el siguiente paso, pero alguien puede manipular el formulario. Si envía «preparado» desde «pendiente», el servidor lo rechaza (FN-04).', 'Paso 2 y 3: retroceder exige un motivo con texto; solo espacios no sirve (UT-03, FN-05).', 'Paso 4: la regla está en validar_transicion(), una función pura que no toca la base de datos.', 'Paso 5: cambiar_estado_pedido() vuelve a verificar el rol, bloquea la fila con select_for_update y guarda todo en una transacción.', 'Riesgos OWASP 2025 cubiertos: A01 control de acceso y A05 inyección. Ley 21.459: nadie excede su autorización y todo queda trazado. No decir que «cumplimos la ley»: son controles alineados.'],
-  explorar: ['salto', 'sin_motivo', 'con_motivo', 'codigo_servicio'],
+  id: 'reglas', b: 3, t: 'Implementación: reglas, nube y marco jurídico', dur: 110,
+  notas: ['Expone: Javier (servicios, reglas y control de acceso).', 'Paso 1: la pantalla solo ofrece el siguiente paso, pero alguien puede manipular el formulario. Si envía «preparado» desde «pendiente», el servidor lo rechaza (FN-04).', 'Paso 2 y 3: retroceder exige un motivo con texto; solo espacios no sirve (UT-03, FN-05).', 'Paso 4: la regla está en validar_transicion(), una función pura que no toca la base de datos.', 'Paso 5: cambiar_estado_pedido() vuelve a verificar el rol, bloquea la fila con select_for_update y guarda todo en una transacción.', 'Riesgos OWASP 2025 cubiertos: A01 control de acceso y A05 inyección. Ley 21.459: nadie excede su autorización y todo queda trazado. No decir que «cumplimos la ley»: son controles alineados.', 'Paso 6 (observación de EV3): hoy funciona solo en local. IaaS sería una máquina virtual con Django y MariaDB; PaaS, publicarla en una plataforma administrada; SaaS, usar QuickLunch desde el navegador. Para publicarlo faltan HTTPS, respaldos y monitoreo.', 'Con datos reales: Constitución art. 19 N.º 4, Ley 19.628 (vigente) y Ley 21.719, que rige desde el 15-10-2027 por la Ley 21.855. La bitácora guarda solo usuario, acción y fecha, nunca la clave.'],
+  explorar: ['salto', 'sin_motivo', 'con_motivo', 'codigo_servicio', 'bitacora'],
   pasos: [
     async c => {
       c.lista('rg', 0);
@@ -433,17 +433,25 @@ const ESCENAS = [
       await c.ver('rg', 'con_motivo'); await c.enfocar('rg', '.alert-message', { margen: 40, max: 1.9 });
     },
     async c => { c.lista('rg', 3); await c.ver('rg', 'codigo_servicio'); await c.enfocar('rg', 'rango:#L-101~~#L-111', { margen: 30, max: 1.6 }); },
-    async c => { c.lista('rg', 4); await c.enfocar('rg', 'rango:#L-134~~#L-163', { margen: 24 }); c.on('[data-nota]'); },
+    async c => { c.lista('rg', 4); c.off('[data-legal]'); await c.enfocar('rg', 'rango:#L-134~~#L-163', { margen: 24 }); c.on('[data-nota]'); },
+    async c => {
+      c.lista('rg', 5); c.off('[data-nota]'); c.on('[data-legal]');
+      await c.ver('rg', 'bitacora'); await c.enfocar('rg', 'section@Bitácora general', { margen: 24, max: 1.5 });
+      await c.anotar('rg', 'section@Bitácora general', '<b>Datos mínimos:</b> usuario, acción y fecha. La clave nunca se registra (IN-03).', 'arriba');
+    },
   ],
 },
 /* 7 */ {
   id: 'pruebas', b: 4, t: 'Pruebas', dur: 75,
-  notas: ['Expone: Francine (comprobaciones manuales, evidencias e indicadores).', 'Salida real de la suite final contra MariaDB 10.11, guardada en evidencias/.', '23 casos diseñados: 20 automatizados en tests.py y 3 manuales (instalación nueva, SQL de RN01 y triple cálculo del consolidado). Superan el mínimo de 15 de la pauta.', 'Destacar IN-04: dos hilos aplican el mismo cambio a la vez y queda un solo movimiento.', 'Interpretación honesta: 100 % significa que se cumplen los escenarios definidos, no que no existan defectos. La cobertura mide requisitos (32 de 34), no líneas de código.'],
+  notas: ['Expone: Francine (comprobaciones manuales, evidencias e indicadores).', 'Salida real de la suite final contra MariaDB 10.11, guardada en evidencias/.', '23 casos diseñados: 20 automatizados en tests.py y 3 manuales (instalación nueva, SQL de RN01 y triple cálculo del consolidado). Superan el mínimo de 15 de la pauta.', 'Destacar IN-04 (lo pidió el docente): dos hilos aplican el mismo cambio a la vez; select_for_update bloquea la fila del pedido, uno se guarda, el otro recibe el rechazo y queda un solo movimiento. Por eso se necesita MariaDB y no SQLite.', 'Interpretación honesta: 100 % significa que se cumplen los escenarios definidos, no que no existan defectos. La cobertura mide requisitos (32 de 34), no líneas de código.'],
   explorar: ['test_final', 'codigo_pruebas'],
   pasos: [
     async c => { c.lista('pr', 0); await c.enfocar('pr', 'rango:.l@test_avance_de_un_paso~~.l@test_salto_repeticion', { margen: 24, max: 1.5 }); },
-    async c => { c.lista('pr', 1); await c.enfocar('pr', 'rango:.l@test_un_fallo_al_guardar~~.l@test_dos_usuarios', { margen: 30, max: 1.5 }); },
-    async c => { c.lista('pr', 2); await c.enfocar('pr', 'rango:.l@test_acceso_segun~~.l@Cocina puede entrar', { margen: 40, max: 1.5 }); },
+    async c => {
+      c.lista('pr', 1); await c.enfocar('pr', 'rango:.l@test_un_fallo_al_guardar~~.l@test_dos_usuarios', { margen: 30, max: 1.5 });
+      await c.anotar('pr', '.l@test_dos_usuarios', '<b>IN-04, concurrencia:</b> dos hilos envían el mismo cambio a la vez. <span class="mono">select_for_update</span> bloquea la fila: uno se guarda y el otro se rechaza. Queda 1 movimiento.', 'arriba');
+    },
+    async c => { c.m('pr').quitarAnotaciones(); c.lista('pr', 2); await c.enfocar('pr', 'rango:.l@test_acceso_segun~~.l@Cocina puede entrar', { margen: 40, max: 1.5 }); },
     async c => { c.lista('pr', 3); await c.enfocar('pr', 'rango:.l@test_carga_demo_agrega~~.l@test_carga_demo_se_detiene', { margen: 20 }); },
     async c => { c.lista('pr', 4); await c.enfocar('pr', 'rango:.l@Ran 20 tests~~.l@Destroying test database', { margen: 50, max: 1.9 }); c.on('[data-nota]'); },
   ],
