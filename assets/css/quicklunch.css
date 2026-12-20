@@ -174,3 +174,19 @@ html,body{background:#0b0f17}
 .legal{margin-top:14px!important;gap:10px!important}
 .legal>div{padding:12px 14px!important;gap:4px!important;font-size:14.5px!important}
 .legal span{grid-template-columns:88px 1fr!important}
+
+/* visor de diagramas */
+.diagrama{cursor:zoom-in}
+.diagrama .cab small{margin-left:4px}
+.diagrama .cab .d-zoom{margin-left:auto;font:500 14px var(--f-txt);color:var(--gris-2);font-style:normal}
+.diagrama img{background:#fff}
+#lupa-diag{position:absolute;inset:0;z-index:60;background:rgba(17,24,39,.92);display:none;align-items:center;justify-content:center;padding:40px 40px 70px;cursor:zoom-out}
+#lupa-diag.on{display:flex}
+#lupa-diag img{max-width:100%;max-height:100%;background:#fff;border-radius:10px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lupa-diag span{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#cbd5e1;font-size:16px}
+
+.narrativa.estrecha{flex-basis:380px}
+.narrativa.estrecha .dec{padding:13px 16px}
+.narrativa.estrecha .dec h4{font-size:19px;flex-wrap:wrap}
+.narrativa.estrecha .dec h4 span{font-size:14px}
+.narrativa.estrecha .dec p{font-size:15.5px}

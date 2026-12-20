@@ -57,7 +57,7 @@
     <div class="obs rev" data-obs><div><small>Reproducibilidad (RNF05)</small>Faltaba el archivo <span class="mono">.env.example</span></div><span class="fl">→</span><div>Plantilla sin secretos, probada en instalación nueva<span class="prueba">MAN-01</span></div></div>
     <div class="obs rev" data-obs><div><small>Caso del docente</small>Tres pedidos de 2 y uno cancelado de 5</div><span class="fl">→</span><div>Reproducido en los datos demo: el total es 6<span class="prueba">FN-01 · MAN-03</span></div></div>
     <div class="obs rev" data-obs><div><small>Calidad</small>Mejora medible y prueba de cambios simultáneos</div><span class="fl">→</span><div><span class="mono">validar_transicion()</span> y concurrencia en MariaDB<span class="prueba">UT-01 a 03 · IN-04</span></div></div>
-    <div class="obs rev" data-obs><div><small>Informe</small>Nube, marco jurídico y formato por etapas</div><span class="fl">→</span><div>Informe en cinco etapas y secciones 3.5 y 3.6<span class="prueba">Se explica en la escena 6</span></div></div>
+    <div class="obs rev" data-obs><div><small>Informe</small>Nube, marco jurídico y formato por etapas</div><span class="fl">→</span><div>Informe en cinco etapas y secciones 3.5 y 3.6<span class="prueba">Se explica en la escena 7</span></div></div>
   </div>
 </section>
 
@@ -87,9 +87,9 @@
 <!-- ======================================================= 4 · DISEÑO -->
 <section class="escena" id="esc-diseno" aria-label="Etapa 2: diseño">
   <div class="demo">
-    <div class="narrativa ancha">
+    <div class="narrativa estrecha">
       <span class="marca-tipo">Etapa 2 de 5 · Diseño</span>
-      <h2 class="titulo" style="font-size:50px">Cuatro decisiones, cada una con su alternativa descartada</h2>
+      <h2 class="titulo" style="font-size:40px">Cuatro decisiones, cada una con su alternativa descartada</h2>
       <div class="decisiones">
         <div class="dec" data-dec="1"><h4>Python + Django<span>vs. Flask, Express</span></h4><p>Trae autenticación, grupos, ORM, sesiones, migraciones y CSRF; con las alternativas habría que integrar cada pieza.</p></div>
         <div class="dec" data-dec="2"><h4>MariaDB / MySQL<span>vs. SQLite</span></h4><p>Servicio independiente con bloqueo de fila (SELECT … FOR UPDATE), necesario para la prueba de cambios simultáneos.</p></div>
@@ -98,13 +98,43 @@
       </div>
     </div>
     <div class="escenario-pantallas">
-      <div class="diagrama">
-        <div class="cab"><span id="diag-tit">Casos de uso</span><small id="diag-sub">Figura 1 del informe</small></div>
+      <div class="diagrama" id="diag-dis">
+        <div class="cab"><span class="d-tit">Casos de uso</span><small class="d-sub"></small><em class="d-zoom">Clic para ampliar</em></div>
         <img src="assets/img/casos.webp" data-d="0" alt="Diagrama de casos de uso" class="on">
-        <img src="assets/img/arquitectura.webp" data-d="1" alt="Arquitectura por capas">
-        <img src="assets/img/mer.webp" data-d="2" alt="Modelo entidad-relación">
-        <img src="assets/img/clases.webp" data-d="3" alt="Diagrama de clases">
-        <img src="assets/img/secuencia.webp" data-d="4" alt="Diagrama de secuencia del cambio de estado">
+        <img src="assets/img/diag/arquitectura.webp" data-d="1" alt="Diagrama de arquitectura">
+        <img src="assets/img/diag/mer.webp" data-d="2" alt="Modelo entidad-relación">
+        <img src="assets/img/diag/clases.webp" data-d="3" alt="Diagrama de clases">
+        <img src="assets/img/diag/secuencia.webp" data-d="4" alt="Diagrama de secuencia del cambio de estado">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 5 · ACTIVIDADES -->
+<section class="escena" id="esc-actividades" aria-label="Etapa 2: diagramas de actividad">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Etapa 2 de 5 · Diseño</span>
+      <h2 class="titulo" style="font-size:48px">Un diagrama de actividad por cada función</h2>
+      <ol class="pasos compactos" data-lista="ac">
+        <li>Iniciar sesión e ingresar</li>
+        <li>Consultar pedidos por fecha</li>
+        <li>Cambiar el estado de preparación</li>
+        <li>Consultar el consolidado</li>
+        <li>Ver el historial de un pedido</li>
+        <li>Consultar la bitácora general</li>
+      </ol>
+      <p class="nota-clave" data-nota>Todos parten igual: sin sesión, el sistema envía al login (302); sin el grupo Cocina, responde 403.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <div class="diagrama" id="diag-act">
+        <div class="cab"><span class="d-tit"></span><small class="d-sub"></small><em class="d-zoom">Clic para ampliar</em></div>
+        <img src="assets/img/diag/act_login.webp" data-d="0" alt="Actividad: iniciar sesión" class="on">
+        <img src="assets/img/diag/act_pedidos.webp" data-d="1" alt="Actividad: consultar pedidos">
+        <img src="assets/img/diag/act_cambio.webp" data-d="2" alt="Actividad: cambio de estado">
+        <img src="assets/img/diag/act_consolidado.webp" data-d="3" alt="Actividad: consolidado">
+        <img src="assets/img/diag/act_historial.webp" data-d="4" alt="Actividad: historial de un pedido">
+        <img src="assets/img/diag/act_bitacora.webp" data-d="5" alt="Actividad: bitácora general">
       </div>
     </div>
   </div>
@@ -311,7 +341,7 @@
 
 <div id="controles">
   <button type="button" data-accion="anterior" data-tip="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <span class="contador" id="contador" aria-live="polite">01 / 11</span>
+  <span class="contador" id="contador" aria-live="polite">01 / 12</span>
   <button type="button" data-accion="siguiente" data-tip="Siguiente (→ o espacio)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <span class="sep"></span>
   <button type="button" data-accion="general" data-tip="Vista general (O)" aria-label="Vista general"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
@@ -353,6 +383,7 @@
 </section>
 
 <div id="aviso" role="status"></div>
+<div id="lupa-diag" role="dialog" aria-label="Diagrama ampliado"><img alt=""><span>Esc o clic para cerrar</span></div>
 <div id="carga"><div><div class="anillo"></div>Preparando las pantallas del sistema…</div></div>
 </div>
 

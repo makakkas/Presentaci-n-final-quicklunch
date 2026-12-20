@@ -392,9 +392,14 @@ const ESCENAS = [
   ],
 },
 /* 4 */ {
-  id: 'diseno', b: 2, t: 'Diseño y decisiones', dur: 75,
-  notas: ['Expone: Javier (él hizo la estructura y los modelos).', 'Partir por los casos de uso: toda operación incluye la verificación del grupo Cocina.', 'Cada decisión con su alternativa descartada. La más importante para la defensa: MariaDB frente a SQLite, por el bloqueo de fila que usa la prueba de concurrencia.', 'Terminar en el diagrama de secuencia: el grupo se verifica en la vista y en el servicio, y todas las escrituras van en una transacción.', 'El esquema de datos no cambió desde EV3; los cambios de EV4 están en servicios, carga de datos y pruebas.'],
+  id: 'diseno', b: 2, t: 'Diseño: decisiones y estructura', dur: 80,
+  notas: ['Expone: Javier (estructura y modelos).', 'Casos de uso: el Personal de Cocina usa todas las funciones; el Trabajador y el Visitante solo intentan entrar y reciben 403 o 302. Cambiar estado incluye registrar el cambio; retroceder exige justificar.', 'Paso 2, arquitectura: Django con plantillas HTML. Django trae login, grupos, ORM, migraciones y CSRF; las pantallas son listados y formularios, así que no hacía falta React ni una API.', 'Paso 3, modelo entidad-relación: MariaDB frente a SQLite, por el bloqueo de fila que usa la prueba de concurrencia. Las tablas de auditoría no se pueden editar ni borrar.', 'Paso 4, clases: services concentra las reglas; las vistas solo reciben la solicitud y muestran el resultado.', 'Paso 5, secuencia: el grupo se revisa en la vista y en el servicio, y todo se guarda en una transacción.', 'Si el profesor pide ver un detalle, hacer clic en el diagrama para ampliarlo.'],
   pasos: [0, 1, 2, 3, 4].map(n => async c => diagrama(c, n)),
+},
+/* 5b */ {
+  id: 'actividades', b: 2, t: 'Diseño: diagramas de actividad', dur: 90,
+  notas: ['Expone: Francine.', 'Un diagrama de actividad por cada caso de uso principal. Todos parten con las mismas dos preguntas: sesión iniciada (si no, 302 al login) y grupo Cocina (si no, 403).', 'Iniciar sesión: si la clave es incorrecta vuelve a pedirla y no registra nada; si es correcta crea la sesión y registra «Inicio de sesión» en Historial.', 'Consultar pedidos: si la fecha viene mal escrita usa la de hoy y avisa; los cancelados no aparecen; el filtro de estado es opcional.', 'Cambio de estado: es el flujo más largo. Cada rechazo hace rollback y muestra un mensaje; solo el camino completo llega al COMMIT.', 'Consolidado: suma solo confirmados. Historial: si el pedido no existe, avisa y vuelve a la lista. Bitácora: muestra los 50 movimientos más recientes, con filtro de fecha opcional.'],
+  pasos: [0, 1, 2, 3, 4, 5].map(n => async c => { c.lista('ac', n); verDiag(c, '#diag-act', ACTS, n); if (n === 5) c.on('[data-nota]'); await c.esperar(300); }),
 },
 /* 5 */ {
   id: 'flujo', b: 3, t: 'Implementación: flujo válido', dur: 75,
@@ -501,13 +506,43 @@ const ESCENAS = [
 ];
 
 /* ---------------------------------------------------------------- ayudas de escenas */
-const DIAG = [['Casos de uso', 'Figura 1 · «include»: toda operación verifica el grupo Cocina'], ['Arquitectura por capas', 'Figura 5 · vistas → servicios → modelos → MariaDB'], ['Modelo entidad-relación', 'Figura 6 · claves foráneas con PROTECT'], ['Diagrama de clases', 'Figura 2 · services concentra las reglas'], ['Secuencia del cambio de estado', 'Figura 3 · rol en vista y servicio, una sola transacción']];
+const DIAG = [
+  ['Casos de uso', 'Personal de Cocina, Trabajador y Visitante · control de acceso RN07', []],
+  ['Arquitectura', 'Django con plantillas HTML · reglas en services.py', [1, 3]],
+  ['Modelo entidad-relación', 'MariaDB · claves foráneas protegidas · tablas de auditoría', [2]],
+  ['Diagrama de clases', 'services concentra las reglas del negocio', [4]],
+  ['Secuencia del cambio de estado', 'Rol en la vista y en el servicio · una sola transacción', []],
+];
+const ACTS = [
+  ['Iniciar sesión e ingresar al panel', 'Clave incorrecta: vuelve a pedirla · correcta: registra el inicio'],
+  ['Consultar pedidos confirmados por fecha', 'Fecha mal escrita: usa la de hoy · cancelados fuera'],
+  ['Cambio de estado de preparación', 'Cada rechazo hace rollback · solo el camino completo llega al COMMIT'],
+  ['Consultar el consolidado de porciones', 'Suma solo pedidos confirmados'],
+  ['Consultar el historial de un pedido', 'Pedido inexistente: avisa y vuelve a la lista'],
+  ['Consultar la bitácora general', 'Últimos 50 movimientos · filtro de fecha opcional'],
+];
+function verDiag(c, sel, datos, n) {
+  const caja = $(sel, c.esc.el);
+  $$('img', caja).forEach(i => i.classList.toggle('on', +i.dataset.d === n));
+  $('.d-tit', caja).textContent = datos[n][0]; $('.d-sub', caja).textContent = datos[n][1];
+}
 async function diagrama(c, n) {
-  $$('.diagrama img', c.esc.el).forEach(i => i.classList.toggle('on', +i.dataset.d === n));
-  $('#diag-tit', c.esc.el).textContent = DIAG[n][0]; $('#diag-sub', c.esc.el).textContent = DIAG[n][1];
-  $$('.dec', c.esc.el).forEach(d => { const k = +d.dataset.dec; d.classList.toggle('on', k === n); d.classList.toggle('visto', k < n); });
+  verDiag(c, '#diag-dis', DIAG, n);
+  $$('.dec', c.esc.el).forEach(d => { const k = +d.dataset.dec; d.classList.toggle('on', DIAG[n][2].includes(k)); d.classList.toggle('visto', n === 4 || DIAG.slice(1, n).some(x => x[2].includes(k))); });
   await c.esperar(300);
 }
+/* Ampliar un diagrama con un clic; no avanza la presentación. */
+(() => {
+  const lupa = document.getElementById('lupa-diag');
+  if (!lupa) return;
+  const cerrar = () => lupa.classList.remove('on');
+  document.addEventListener('click', e => {
+    const d = e.target.closest('.diagrama');
+    if (d) { e.stopPropagation(); e.preventDefault(); const img = d.querySelector('img.on'); if (img) { lupa.querySelector('img').src = img.src; lupa.classList.add('on'); } return; }
+    if (lupa.classList.contains('on') && e.target.closest('#lupa-diag')) { e.stopPropagation(); cerrar(); }
+  }, true);
+  document.addEventListener('keydown', e => { if (lupa.classList.contains('on')) { e.stopPropagation(); e.preventDefault(); if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') cerrar(); } }, true);
+})();
 function marcarDef(c, ids) { $$('.defecto', c.esc.el).forEach(d => d.classList.toggle('on', ids.includes(+d.dataset.def))); }
 function antesDespues(c, v) {
   $('#medidas', c.esc.el).parentElement.classList.toggle('despues', v === 'd');
