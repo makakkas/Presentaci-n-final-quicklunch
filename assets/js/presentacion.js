@@ -541,7 +541,9 @@ async function diagrama(c, n) {
     if (d) { e.stopPropagation(); e.preventDefault(); const img = d.querySelector('img.on'); if (img) { lupa.querySelector('img').src = img.src; lupa.classList.add('on'); } return; }
     if (lupa.classList.contains('on') && e.target.closest('#lupa-diag')) { e.stopPropagation(); cerrar(); }
   }, true);
-  document.addEventListener('keydown', e => { if (lupa.classList.contains('on')) { e.stopPropagation(); e.preventDefault(); if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') cerrar(); } }, true);
+  const CIERRAN = ['Escape', ' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'];
+  // con la lupa abierta, avanzar o retroceder (teclado o presentador USB) solo la cierra: no cambia de paso
+  document.addEventListener('keydown', e => { if (lupa.classList.contains('on')) { e.stopPropagation(); e.preventDefault(); if (!e.repeat && CIERRAN.includes(e.key)) cerrar(); } }, true);
 })();
 function marcarDef(c, ids) { $$('.defecto', c.esc.el).forEach(d => d.classList.toggle('on', ids.includes(+d.dataset.def))); }
 function antesDespues(c, v) {
@@ -871,6 +873,21 @@ $('#general').addEventListener('click', e => { e.stopPropagation(); if (e.target
 $('#notas').addEventListener('click', e => e.stopPropagation());
 
 /* ================================================================ teclado, clic y controles */
+/* Presentador inalámbrico (USB o receptor USB): el sistema operativo lo reconoce como un teclado,
+   así que sus botones llegan como teclas (Av Pág / Re Pág, flechas, espacio o Enter) y entran por
+   teclado(), igual que el teclado normal. Aquí solo se filtran las pulsaciones que no son del usuario:
+   la repetición automática al mantener el botón apretado y los rebotes de un mismo clic. */
+const TECLAS_NAV = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Enter', 'Backspace'];
+const REBOTE_MS = 90;
+let ultimaNav = { k: '', t: 0 };
+function pulsacionRepetida(e) {
+  if (!TECLAS_NAV.includes(e.key)) return false;
+  if (e.repeat) return true;
+  const t = performance.now();
+  if (e.key === ultimaNav.k && t - ultimaNav.t < REBOTE_MS) return true;
+  ultimaNav = { k: e.key, t };
+  return false;
+}
 function teclado(e) {
   const k = e.key;
   if (E.explorando) { if (k === 'Escape') { e.preventDefault(); cerrarExplorador(); } return; }
@@ -885,9 +902,12 @@ function teclado(e) {
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (pulsacionRepetida(e)) { e.preventDefault(); return; }
   switch (k) {
-    case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': e.preventDefault(); siguiente(); break;
-    case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); anterior(); break;
+    case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': case 'ArrowDown': e.preventDefault(); siguiente(); break;
+    case 'ArrowLeft': case 'PageUp': case 'Backspace': case 'ArrowUp': e.preventDefault(); anterior(); break;
+    // botón «iniciar presentación» de muchos presentadores (F5 / Mayús+F5): pantalla completa en vez de recargar
+    case 'F5': e.preventDefault(); if (!document.fullscreenElement) pantallaCompleta(); break;
     case 'Home': e.preventDefault(); irA(0, 0); break;
     case 'End': e.preventDefault(); irA(ESCENAS.length - 1, 0); break;
     case 'f': case 'F': e.preventDefault(); pantallaCompleta(); break;
@@ -902,8 +922,17 @@ function teclado(e) {
       if (/^[1-9]$/.test(k) && e.shiftKey === false && $('#general').classList.contains('on')) irA(+k - 1, 0);
   }
 }
+/* Si el foco llegó a un botón de la barra con Tab, Enter/espacio lo activan como siempre.
+   Si llegó con un clic del ratón, esas teclas vuelven a avanzar la presentación (el presentador las usa). */
+let focoConTab = false;
+addEventListener('pointerdown', () => { focoConTab = false; }, true);
+addEventListener('keydown', e => { if (e.key === 'Tab') focoConTab = true; }, true);
 addEventListener('keydown', e => {
-  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#controles,#progreso') && (e.key === 'Enter' || e.key === ' ')) return;
+  const foco = document.activeElement;
+  if (foco && foco.closest && foco.closest('#controles,#progreso') && (e.key === 'Enter' || e.key === ' ')) {
+    if (focoConTab) return;
+    foco.blur();
+  }
   teclado(e);
 });
 escenario.addEventListener('click', e => {
